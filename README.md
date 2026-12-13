@@ -1,8 +1,15 @@
 # Hibiscus-Steuer
 
-Plugin für [Hibiscus](https://www.willuhn.de/products/hibiscus/) (Jameica). **Stand: Hülle, noch ohne Funktion.** Es gibt den Menüpunkt "Steuer" mit einer Platzhalterseite; die eigentliche Auswertung kommt schrittweise (siehe [docs/KONZEPT.md](docs/KONZEPT.md)).
+Plugin für [Hibiscus](https://www.willuhn.de/products/hibiscus/) (Jameica). **Stand: Version 0.2, Kategorien und Posten.** Der Menüpunkt "Steuer" zeigt den Kategoriebaum aus Hibiscus. Pro Kategorie setzt man einen Haken "ESt-wirksam" und ordnet einen Posten zu; die Summen je Posten kommen als Nächstes (siehe [docs/KONZEPT.md](docs/KONZEPT.md)).
 
-Geplant: Jede Hibiscus-Kategorie wird einmal einem Steuerposten zugeordnet. Das Plugin summiert die Buchungen eines Jahres je Posten und gibt Zeilen aus, die man in eine Steuersoftware übernehmen kann; die Einzelbuchungen dienen als Nachweis. Das Plugin liest nur, es ändert keine Buchungen. Es ersetzt weder eine Steuersoftware noch eine Steuerberatung.
+So arbeitet die Seite:
+
+- Der Kategoriebaum bleibt in Hibiscus. Das Plugin liest ihn beim Öffnen und auf Knopfdruck ("Kategorien neu einlesen") und legt keine eigene Kopie zum Pflegen an. Neue Kategorien erscheinen als "offen (neu)", weggefallene bleiben mit Vermerk stehen, damit keine Entscheidung unbemerkt verschwindet.
+- Der Haken steht vor der Kategorie. Unterkategorien erben Haken und Posten von oben, solange sie nichts Eigenes haben.
+- Posten weist man mehreren markierten Kategorien auf einmal zu. Die Startliste der Posten ist nur ein Vorschlag; Posten und Rubriken lassen sich frei ändern, anlegen und löschen.
+- Suche im Namen und Filter (ESt-wirksam, noch offen, ohne Posten, nicht mehr in Hibiscus).
+
+Das Plugin liest nur, es ändert keine Buchungen. Es ersetzt weder eine Steuersoftware noch eine Steuerberatung.
 
 ## Installation
 
@@ -14,7 +21,7 @@ https://toast-kuchen.github.io/hibiscus-auswertung
 
 Danach erscheint das Plugin unter "Verfügbare Plugins". Es gibt auch eine eigene Adresse nur für dieses Plugin: `https://toast-kuchen.github.io/hibiscus-steuer`. Voraussetzung: Jameica 2.12 oder neuer mit Hibiscus 2.12 oder neuer.
 
-Updates: Jameica, Plugin-Fenster, Reiter "Updates". Solange die Plugins nicht signiert sind, fragt Jameica wegen des fehlenden Herausgeber-Zertifikats nach; siehe [docs/SIGNIEREN.md](docs/SIGNIEREN.md).
+Updates: Jameica, Plugin-Fenster, Reiter "Updates". Das Plugin ist signiert; beim ersten Mal fragt Jameica nach dem Herausgeber-Zertifikat (Fingerabdruck vergleichen), siehe [docs/SIGNIEREN.md](docs/SIGNIEREN.md).
 
 ## Bauen und testen
 
@@ -23,7 +30,7 @@ Das Plugin wird bei jedem Push auf `main` von einer GitHub-Aktion gebaut und üb
 ```
 git clone --depth 1 https://github.com/willuhn/jameica.git
 git clone --depth 1 https://github.com/willuhn/hibiscus.git
-tools/run-tests.sh
+JAMEICA_SRC=../jameica tools/run-tests.sh
 JAMEICA_SRC=../jameica HIBISCUS_SRC=../hibiscus VERSION=0.1.0 tools/build-plugin.sh
 ```
 
