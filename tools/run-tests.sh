@@ -27,7 +27,9 @@ javac -nowarn -encoding ISO-8859-1 --release 11 -cp "$H2" -d "$OUT" \
   "$M/store/EinleseErgebnis.java" \
   "$M/store/SteuerSpeicher.java" \
   "$ROOT/test/hibiscus/steuer/HuelleTest.java" \
-  "$ROOT/test/hibiscus/steuer/store/SteuerSpeicherTest.java"
+  "$ROOT/test/hibiscus/steuer/store/SteuerSpeicherTest.java" \
+  "$ROOT/test/hibiscus/steuer/gui/HilfeTest.java"
 
 java -cp "$OUT:$H2" hibiscus.steuer.HuelleTest "$ROOT"
 java -cp "$OUT:$H2" hibiscus.steuer.store.SteuerSpeicherTest
+java -cp "$OUT:$H2" hibiscus.steuer.gui.HilfeTest "$ROOT/plugin/src/hibiscus/steuer/gui"

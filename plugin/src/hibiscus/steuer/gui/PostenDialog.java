@@ -62,27 +62,30 @@ public class PostenDialog extends AbstractDialog<Object>
     c.addPart(this.tabelle);
 
     ButtonArea buttons = new ButtonArea();
-    buttons.addButton("Neuer Posten", new Action()
+    buttons.addButton(new HilfeButton("Neuer Posten",
+        "Legt einen neuen Posten an. Rubrik und Name \u00e4nderst du direkt in der Tabelle.", new Action()
     {
       public void handleAction(Object context) throws ApplicationException
       {
         neu();
       }
-    }, null, false, "document-new.png");
-    buttons.addButton("Markierten Posten l\u00f6schen", new Action()
+    }, null, false, "document-new.png"));
+    buttons.addButton(new HilfeButton("Markierten Posten l\u00f6schen",
+        "L\u00f6scht den markierten Posten. Kategorien mit diesem Posten verlieren ihn, ihr Haken bleibt.", new Action()
     {
       public void handleAction(Object context) throws ApplicationException
       {
         loeschen();
       }
-    }, null, false, "user-trash-full.png");
-    buttons.addButton("Schlie\u00dfen", new Action()
+    }, null, false, "user-trash-full.png"));
+    buttons.addButton(new HilfeButton("Schlie\u00dfen",
+        "Schlie\u00dft die Liste der Posten. \u00c4nderungen sind schon gespeichert.", new Action()
     {
       public void handleAction(Object context) throws ApplicationException
       {
         close();
       }
-    }, null, true, "window-close.png");
+    }, null, true, "window-close.png"));
     c.addButtonArea(buttons);
   }
 

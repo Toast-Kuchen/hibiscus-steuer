@@ -76,19 +76,22 @@ public class SteuerView extends AbstractView
 
     this.suche = new TextInput("", 100);
     c.addLabelPair("Suche im Namen", this.suche);
+    HilfeButton.setze(this.suche.getControl(), "Zeigt nur Kategorien, deren Name den Text enth\u00e4lt. Wirkt sofort beim Tippen.");
     this.filter = new SelectInput(Ansicht.Filter.values(), Ansicht.Filter.ALLE);
     c.addLabelPair("Anzeigen", this.filter);
+    HilfeButton.setze(this.filter.getControl(), "Zeigt alle Kategorien oder nur eine Auswahl: ESt-wirksam, noch offen, ESt-wirksam ohne Posten oder nicht mehr in Hibiscus.");
     this.zaehler = new LabelInput("");
     c.addLabelPair("\u00dcbersicht", this.zaehler);
 
     ButtonArea oben = new ButtonArea();
-    oben.addButton("Kategorien neu einlesen", new Action()
+    oben.addButton(new HilfeButton("Kategorien neu einlesen",
+        "Liest den Kategoriebaum aus Hibiscus neu. Neue Kategorien erscheinen als offen, weggefallene bleiben mit Vermerk stehen, deine Entscheidungen bleiben.", new Action()
     {
       public void handleAction(Object context) throws ApplicationException
       {
         einlesen();
       }
-    }, null, false, "view-refresh.png");
+    }, null, false, "view-refresh.png"));
     c.addButtonArea(oben);
 
     this.baum = new KategorieBaum(new KategorieBaum.HakenListener()
@@ -104,36 +107,41 @@ public class SteuerView extends AbstractView
     this.postenAuswahl.setAttribute("anzeige");
     this.postenAuswahl.setPleaseChoose("Posten w\u00e4hlen ...");
     c.addLabelPair("Posten f\u00fcr die markierten Kategorien", this.postenAuswahl);
+    HilfeButton.setze(this.postenAuswahl.getControl(), "Der Posten, den \"Posten zuweisen\" den markierten Kategorien gibt.");
 
     ButtonArea unten = new ButtonArea();
-    unten.addButton("Posten zuweisen", new Action()
+    unten.addButton(new HilfeButton("Posten zuweisen",
+        "Weist den gew\u00e4hlten Posten allen markierten Kategorien zu und setzt sie auf ESt-wirksam. Die Zeile markieren, nicht den Haken.", new Action()
     {
       public void handleAction(Object context) throws ApplicationException
       {
         zuweisen();
       }
-    }, null, true, "go-next.png");
-    unten.addButton("Als nicht ESt markieren", new Action()
+    }, null, true, "go-next.png"));
+    unten.addButton(new HilfeButton("Als nicht ESt markieren",
+        "Markiert die markierten Kategorien bewusst als nicht ESt-wirksam. Die Zeile markieren, nicht den Haken.", new Action()
     {
       public void handleAction(Object context) throws ApplicationException
       {
         nichtEst();
       }
-    }, null, false, "edit-delete.png");
-    unten.addButton("Zur\u00fccksetzen", new Action()
+    }, null, false, "edit-delete.png"));
+    unten.addButton(new HilfeButton("Zur\u00fccksetzen",
+        "Nimmt bei den markierten Kategorien die eigene Entscheidung und den eigenen Posten weg; sie erben dann wieder von oben oder sind offen.", new Action()
     {
       public void handleAction(Object context) throws ApplicationException
       {
         zuruecksetzen();
       }
-    }, null, false, "edit-undo.png");
-    unten.addButton("Posten verwalten ...", new Action()
+    }, null, false, "edit-undo.png"));
+    unten.addButton(new HilfeButton("Posten verwalten ...",
+        "\u00d6ffnet die Liste der Posten: neue anlegen, umbenennen oder l\u00f6schen.", new Action()
     {
       public void handleAction(Object context) throws ApplicationException
       {
         postenVerwalten();
       }
-    }, null, false, "document-properties.png");
+    }, null, false, "document-properties.png"));
     c.addButtonArea(unten);
 
     this.meldung = new LabelInput("Version " + version());

@@ -1,6 +1,6 @@
 # Hibiscus-Steuer
 
-Plugin für [Hibiscus](https://www.willuhn.de/products/hibiscus/) (Jameica). **Stand: Version 0.2, Kategorien und Posten.** Der Menüpunkt "Steuer" zeigt den Kategoriebaum aus Hibiscus. Pro Kategorie setzt man einen Haken "ESt-wirksam" und ordnet einen Posten zu; die Summen je Posten kommen als Nächstes (siehe [docs/KONZEPT.md](docs/KONZEPT.md)).
+Plugin für [Hibiscus](https://www.willuhn.de/products/hibiscus/) (Jameica). **Stand: Version 0.3, Kategorien und Posten.** Neu in 0.3: **Hilfezeilen** an allen Knöpfen und den Feldern Suche, Anzeigen und Posten (Maus kurz darüber halten, dann steht dort in ein bis zwei Sätzen, was es tut); ein Test sorgt dafür, dass kein neuer Knopf ohne Hilfezeile entsteht. Der Menüpunkt "Steuer" zeigt den Kategoriebaum aus Hibiscus. Pro Kategorie setzt man einen Haken "ESt-wirksam" und ordnet einen Posten zu; die Summen je Posten kommen als Nächstes (siehe [docs/KONZEPT.md](docs/KONZEPT.md)).
 
 So arbeitet die Seite:
 
