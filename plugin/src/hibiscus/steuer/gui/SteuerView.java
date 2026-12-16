@@ -45,6 +45,8 @@ public class SteuerView extends AbstractView
   private TextInput suche = null;
   private SelectInput filter = null;
   private SelectInput postenAuswahl = null;
+  private TextInput neuRubrik = null;
+  private TextInput neuName = null;
   private LabelInput zaehler = null;
   private LabelInput meldung = null;
 
@@ -109,6 +111,14 @@ public class SteuerView extends AbstractView
     c.addLabelPair("Posten f\u00fcr die markierten Kategorien", this.postenAuswahl);
     HilfeButton.setze(this.postenAuswahl.getControl(), "Der Posten, den \"Posten zuweisen\" den markierten Kategorien gibt.");
 
+    // Neue Posten lassen sich auch ohne Dialog anlegen (der Dialog "Posten verwalten" dient zum Umbenennen und Loeschen).
+    this.neuRubrik = new TextInput("", 100);
+    c.addLabelPair("Neuer Posten: Rubrik", this.neuRubrik);
+    HilfeButton.setze(this.neuRubrik.getControl(), "Die \u00dcberschrift, unter der der neue Posten steht, zum Beispiel \"Spenden\". Leer: \"Eigene Rubrik\".");
+    this.neuName = new TextInput("", 100);
+    c.addLabelPair("Neuer Posten: Name", this.neuName);
+    HilfeButton.setze(this.neuName.getControl(), "Der Name des neuen Postens, so wie die Zeile in deiner Steuersoftware hei\u00dft. \"Posten anlegen\" legt ihn an.");
+
     ButtonArea unten = new ButtonArea();
     unten.addButton(new HilfeButton("Posten zuweisen",
         "Weist den gew\u00e4hlten Posten allen markierten Kategorien zu und setzt sie auf ESt-wirksam. Die Zeile markieren, nicht den Haken.", new Action()
@@ -134,6 +144,14 @@ public class SteuerView extends AbstractView
         zuruecksetzen();
       }
     }, null, false, "edit-undo.png"));
+    unten.addButton(new HilfeButton("Posten anlegen",
+        "Legt aus Rubrik und Name der Felder dar\u00fcber einen neuen Posten an und w\u00e4hlt ihn gleich aus. Er steht dann auch in der Liste zum Zuweisen.", new Action()
+    {
+      public void handleAction(Object context) throws ApplicationException
+      {
+        postenAnlegen();
+      }
+    }, null, false, "document-new.png"));
     unten.addButton(new HilfeButton("Posten verwalten ...",
         "\u00d6ffnet die Liste der Posten: neue anlegen, umbenennen oder l\u00f6schen.", new Action()
     {
@@ -338,8 +356,40 @@ public class SteuerView extends AbstractView
     }
   }
 
+  private void postenAnlegen() throws ApplicationException
+  {
+    String name = this.neuName.getValue() == null ? "" : String.valueOf(this.neuName.getValue()).trim();
+    if (name.length() == 0)
+      throw new ApplicationException("Bitte erst den Namen des neuen Postens eintragen.");
+    String rubrik = this.neuRubrik.getValue() == null ? "" : String.valueOf(this.neuRubrik.getValue()).trim();
+    if (rubrik.length() == 0)
+      rubrik = "Eigene Rubrik";
+    try
+    {
+      Posten neu = this.speicher.postenNeu(rubrik, name);
+      List<Posten> alle = this.speicher.posten();
+      this.postenAuswahl.setList(alle);
+      for (Posten p : alle)
+      {
+        if (p.getId() != null && p.getId().equals(neu.getId()))
+        {
+          this.postenAuswahl.setValue(p);
+          break;
+        }
+      }
+      this.neuName.setValue("");
+      setMeldung("Posten \"" + neu.getAnzeige() + "\" angelegt und ausgew\u00e4hlt.");
+    }
+    catch (Exception e)
+    {
+      Logger.error("hibiscus.steuer: unable to create item", e);
+      throw new ApplicationException("Der Posten konnte nicht angelegt werden: " + e.getMessage());
+    }
+  }
+
   private void postenVerwalten() throws ApplicationException
   {
+    Logger.info("hibiscus.steuer: opening item dialog");
     try
     {
       new PostenDialog(this.speicher).open();
@@ -348,10 +398,12 @@ public class SteuerView extends AbstractView
     {
       // Dialog mit Escape geschlossen: die Aenderungen sind trotzdem schon gespeichert
     }
-    catch (Exception e)
+    catch (Throwable e)
     {
+      // Auch Fehler wie NoSuchMethodError (Jameica-Version passt nicht) abfangen, damit nie "nichts" geschieht.
       Logger.error("hibiscus.steuer: error in item dialog", e);
-      throw new ApplicationException("Die Posten konnten nicht bearbeitet werden: " + e.getMessage());
+      throw new ApplicationException("Die Liste der Posten konnte nicht ge\u00f6ffnet werden (" + e.getClass().getSimpleName() + ": "
+          + e.getMessage() + "). Neue Posten legst du mit den Feldern \"Neuer Posten\" und dem Knopf \"Posten anlegen\" an.");
     }
     try
     {
