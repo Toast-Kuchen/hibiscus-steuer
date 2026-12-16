@@ -19,7 +19,7 @@
     <include>.*\.class</include>
   </classfinder>
 
-  <navigation>
-    <item id="hibiscus.steuer.navi" name="Steuer" icon-close="hibiscus-steuer.png" action="hibiscus.steuer.gui.SteuerOpen" />
-  </navigation>
+  <!-- Kein eigener Menueeintrag mehr: Seit 0.5 steht "Steuer" im Zweig myFinance, den das Cockpit
+       (hibiscus.auswertung, ab 0.11) in seiner plugin.xml traegt. Es oeffnet die Seite ueber hibiscus.steuer.gui.SteuerOpen
+       und zeigt das Symbol hibiscus-steuer.png; beides muss bleiben (Tests pruefen es). -->
 </plugin>
